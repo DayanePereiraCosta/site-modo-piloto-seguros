@@ -68,7 +68,7 @@ Exemplos de solicitações:
 
 ## 🧪 Como testar
 
-1. Acesse a página de demonstração (endereço do GitHub Pages deste repositório).
+1. Acesse a página de demonstração (https://dayanepereiracosta.github.io/site-modo-piloto-seguros/).
 2. Clique no ícone de chat no canto inferior direito.
 3. Inicie uma conversa.
 4. Escreva sua solicitação em linguagem natural.
