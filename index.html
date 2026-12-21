@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modo Piloto Seguros | Demonstração de atendimento por chat</title>
+<meta name="description" content="Página de demonstração de atendimento de uma corretora de seguros fictícia, a Modo Piloto Seguros, por chat com Amazon Connect.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#EDAF5B;
+    --gold-dark:#D99A42;
+    --gold-soft:#FDF3E1;
+    --ink:#1A1A1A;
+    --muted:#5E5E5E;
+    --bg:#F7F6F3;
+    --paper:#FFFFFF;
+    --line:#E7E5E0;
+    --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+  header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+  .mark{width:40px;height:40px;border-radius:10px;background:var(--gold);color:var(--ink);font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+  .brand-name{font-weight:700;font-size:17px;line-height:1.2}
+  .brand-name small{display:block;font-weight:500;font-size:12.5px;color:var(--muted)}
+  nav{display:flex;align-items:center;gap:26px}
+  nav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+  nav a:hover{color:var(--ink)}
+  nav .btn-small{background:var(--gold);color:var(--ink);padding:9px 18px;border-radius:8px;font-weight:600}
+  nav .btn-small:hover{background:var(--gold-dark);color:var(--ink)}
+
+  .hero{padding:72px 0 80px;background:linear-gradient(180deg,var(--gold-soft) 0%,var(--paper) 100%)}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .badge{display:inline-block;background:var(--paper);border:1px solid var(--gold);color:var(--ink);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:500;margin-bottom:20px}
+  .hero h1{font-size:46px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:0 0 18px;color:var(--ink)}
+  .hero p{font-size:18px;color:var(--muted);max-width:500px;margin:0 0 30px}
+  .btn{display:inline-block;background:var(--gold);color:var(--ink);text-decoration:none;font-weight:600;padding:14px 28px;border-radius:10px;transition:background .15s}
+  .btn:hover{background:var(--gold-dark)}
+  .btn-ghost{background:transparent;border:1px solid #CFCCC4;margin-left:10px}
+  .btn-ghost:hover{background:var(--paper)}
+
+  .chat{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 36px rgba(26,26,26,.10)}
+  .chat-top{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--gold);color:var(--ink);font-weight:600;font-size:15px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--ink)}
+  .chat-body{padding:18px;display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:14.5px;line-height:1.45}
+  .msg.bot{background:#F1F0EC;color:var(--ink);border-bottom-left-radius:4px}
+  .msg.me{background:var(--gold-soft);border:1px solid var(--gold);color:var(--ink);align-self:flex-end;border-bottom-right-radius:4px}
+  .opts{display:flex;gap:8px;flex-wrap:wrap}
+  .opt{border:1px solid var(--gold);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:500}
+
+  section{padding:76px 0}
+  h2{font-size:32px;line-height:1.2;font-weight:700;letter-spacing:-.01em;margin:0 0 10px;color:var(--ink)}
+  .lead{color:var(--muted);margin:0 0 38px;max-width:560px}
+
+  .services{background:var(--bg)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px}
+  .icon{width:48px;height:48px;background:var(--gold-soft);color:var(--ink);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{margin:0 0 6px;font-size:18px;font-weight:600;color:var(--ink)}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+  .steps li{counter-increment:s;position:relative;padding-top:60px;color:var(--muted);font-size:15px}
+  .steps li::before{content:counter(s);position:absolute;top:0;left:0;width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
+  .steps li::after{content:"";position:absolute;top:20px;left:54px;right:-12px;height:2px;background:var(--line)}
+  .steps li:last-child::after{display:none}
+  .steps b{display:block;color:var(--ink);font-size:17px;font-weight:600;margin-bottom:2px}
+
+  .demo{background:var(--gold-soft)}
+  .note{background:var(--paper);border:1px solid var(--gold);border-radius:12px;padding:16px 20px;font-size:14.5px;color:var(--ink);max-width:640px}
+
+  footer{background:var(--bg);border-top:1px solid var(--line);color:var(--muted);padding:30px 0;font-size:13.5px}
+  footer strong{color:var(--ink)}
+
+  @media(max-width:860px){
+    .hero .wrap{grid-template-columns:1fr;gap:40px}
+    .hero h1{font-size:36px}
+    nav a:not(.btn-small){display:none}
+    .steps li::after{display:none}
+  }
+  @media(max-width:480px){
+    .brand-name small{display:none}
+    .btn-ghost{margin:10px 0 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Modo Piloto Seguros">
+      <span class="mark">MP</span>
+      <span class="brand-name">Modo Piloto<small>Seguros</small></span>
+    </a>
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#seguros">Seguros</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a class="btn-small" href="#demo">Testar o chat</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <div class="badge">Página de demonstração</div>
+      <h1>Atendimento do seu seguro por chat. Sem fila e sem telefone.</h1>
+      <p>Peça a segunda via do boleto do prêmio, consulte sua apólice ou fale com um atendente, direto aqui no site.</p>
+      <a class="btn" href="#demo">Testar o chat</a>
+      <a class="btn btn-ghost" href="#como-funciona">Ver como funciona</a>
+    </div>
+    <div class="chat" aria-hidden="true">
+      <div class="chat-top"><span class="dot"></span>Atendimento Modo Piloto Seguros</div>
+      <div class="chat-body">
+        <div class="msg bot">Olá! Para começar, digite seu CPF.</div>
+        <div class="msg me">123.456.789-00</div>
+        <div class="msg bot">Olá, Maria! O que você precisa hoje?</div>
+        <div class="opts">
+          <span class="opt">Segunda via do boleto</span>
+          <span class="opt">Minha apólice</span>
+          <span class="opt">Atendente</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="servicos" class="services">
+  <div class="wrap">
+    <h2>O que você resolve pelo chat</h2>
+    <p class="lead">O mesmo atendimento da central telefônica, agora em uma conversa.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg></div>
+        <h3>Segunda via do boleto</h3>
+        <p>Receba o boleto do prêmio em PDF, com valores atualizados, no e-mail cadastrado em poucos segundos.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Consulta da apólice</h3>
+        <p>Veja a vigência, as coberturas e as parcelas do prêmio do seu seguro.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Falar com atendente</h3>
+        <p>Prefere falar com uma pessoa? Um atendente continua a conversa com você.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="seguros">
+  <div class="wrap">
+    <h2>Seguros da demonstração</h2>
+    <p class="lead">Três produtos fictícios para testar o atendimento.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M5 16l1.5-5a2 2 0 0 1 1.9-1.4h7.2a2 2 0 0 1 1.9 1.4L19 16"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="19.5" r="1"/><circle cx="16.5" cy="19.5" r="1"/></svg></div>
+        <h3>Seguro auto</h3>
+        <p>Veículo, condutor principal, classe de bônus, coberturas e assistência 24h.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div>
+        <h3>Seguro de vida</h3>
+        <p>Capital segurado, coberturas e beneficiários.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
+        <h3>Seguro residencial</h3>
+        <p>Imóvel, coberturas como incêndio e danos elétricos, e assistência 24h.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como-funciona" class="services">
+  <div class="wrap">
+    <h2>Como funciona</h2>
+    <p class="lead">Quatro passos, do primeiro clique ao fim do atendimento.</p>
+    <ol class="steps">
+      <li><b>Abra o chat</b>Clique no botão no canto inferior direito da tela.</li>
+      <li><b>Informe o CPF</b>Reconhecemos você pelo cadastro e chamamos pelo nome.</li>
+      <li><b>Escolha o serviço</b>Boleto, apólice ou atendente, tudo por botões.</li>
+      <li><b>Avalie</b>No final, dê uma nota de 1 a 5 para o atendimento.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="demo" class="demo">
+  <div class="wrap">
+    <h2>Teste a demonstração</h2>
+    <p class="lead">Clique no botão de chat no canto inferior direito da tela para começar.</p>
+    <div class="note"><strong>Atenção:</strong> a Modo Piloto Seguros é uma corretora fictícia. Esta é uma página de demonstração, e os clientes e todos os dados são fictícios. Não digite informações pessoais reais.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>Modo Piloto Seguros</strong> &middot; Página de demonstração de uma solução de atendimento em nuvem (Amazon Connect, Amazon Lex, AWS Lambda, Supabase e Amazon SES). Corretora fictícia. Todos os dados exibidos são fictícios.
+  </div>
+</footer>
+
+<script type="text/javascript">
+  // Chat do Amazon Connect. Preencha os dois valores abaixo com os do widget de chat NOVO da Modo Piloto Seguros
+  // (Amazon Connect > Channels > Chat). Enquanto estiverem vazios, o botão de chat não aparece.
+  var CHAT = {
+    widgetId: "",
+    snippetId: ""
+  };
+  if (CHAT.widgetId && CHAT.snippetId) {
+    (function(w, d, x, id){
+      var s = d.createElement('script');
+      s.src = 'https://modopiloto.my.connect.aws/connectwidget/static/amazon-connect-chat-interface-client.js';
+      s.async = 1;
+      s.id = id;
+      d.getElementsByTagName('head')[0].appendChild(s);
+      w[x] = w[x] || function() { (w[x].ac = w[x].ac || []).push(arguments) };
+    })(window, document, 'amazon_connect', CHAT.widgetId);
+    amazon_connect('styles', { iconType: 'CHAT', openChat: { color: '#1A1A1A', backgroundColor: '#EDAF5B' }, closeChat: { color: '#1A1A1A', backgroundColor: '#EDAF5B' } });
+    amazon_connect('snippetId', CHAT.snippetId);
+    amazon_connect('supportedMessagingContentTypes', ['text/plain', 'text/markdown', 'application/vnd.amazonaws.connect.message.interactive', 'application/vnd.amazonaws.connect.message.interactive.response']);
+  }
+</script>
+
+</body>
+</html>
